@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="content-panel report-controls-panel">
+    <div class="panel-heading panel-heading-row"><div><span class="panel-kicker">TIME-BOUNDED SUMMARY</span><h2>Monitoring report</h2></div><a class="btn btn-report-download" id="report-csv-link" href="/api/report.csv"><i class="bi bi-download" aria-hidden="true"></i> Export CSV</a></div>
+    <form class="history-filter report-filter" id="report-filter-form">
+        <label><span>From</span><input class="form-control" name="start" type="date"></label>
+        <label><span>To</span><input class="form-control" name="end" type="date"></label>
+        <button class="btn btn-filter" type="submit"><i class="bi bi-calendar-range" aria-hidden="true"></i> Update report</button>
+    </form>
+    <p class="report-window" id="report-window">Loading the last 24 hours</p>
+</section>
+
+<section class="metric-grid report-metrics" aria-label="Report totals">
+    <article class="metric-panel metric-panel-primary"><div class="metric-topline"><span>EVENT TOTAL</span><i class="bi bi-activity" aria-hidden="true"></i></div><strong id="report-event-total" class="metric-value">—</strong><span class="metric-caption">Recorded passive observations</span></article>
+    <article class="metric-panel"><div class="metric-topline"><span>ALERT TOTAL</span><i class="bi bi-bell" aria-hidden="true"></i></div><strong id="report-alert-total" class="metric-value">—</strong><span class="metric-caption">Review signals, not confirmed attacks</span></article>
+    <article class="metric-panel"><div class="metric-topline"><span>HIGH</span><i class="bi bi-exclamation-diamond" aria-hidden="true"></i></div><strong id="report-high-total" class="metric-value">—</strong><span class="metric-caption">Trusted mismatch after a mapping transition</span></article>
+    <article class="metric-panel"><div class="metric-topline"><span>MEDIUM + LOW</span><i class="bi bi-shield-exclamation" aria-hidden="true"></i></div><strong id="report-other-total" class="metric-value">—</strong><span class="metric-caption">Initial trusted mismatch and untrusted change</span></article>
+</section>
+
+<section class="report-breakdowns">
+    <article class="content-panel report-breakdown-panel"><div class="panel-heading"><div><span class="panel-kicker">SEVERITY</span><h2>Alert totals</h2></div></div><div id="report-severity-breakdown" class="report-breakdown-list"></div></article>
+    <article class="content-panel report-breakdown-panel"><div class="panel-heading"><div><span class="panel-kicker">CLASSIFICATION</span><h2>Event totals</h2></div></div><div id="report-event-breakdown" class="report-breakdown-list"></div></article>
+</section>
+
+<section class="content-panel table-panel report-evidence-panel">
+    <div class="panel-heading panel-heading-row"><div><span class="panel-kicker">RELEVANT EVIDENCE</span><h2>Alert details</h2></div><span class="count-chip" id="report-evidence-count">0 entries</span></div>
+    <div class="table-responsive"><table class="table dashboard-table"><thead><tr><th>SEVERITY</th><th>CLASSIFICATION</th><th>IP / INTERFACE</th><th>EXPECTED MAC</th><th>OBSERVED MAC</th><th>EXPLANATION</th></tr></thead><tbody id="report-evidence-body"></tbody></table></div>
+    <div class="table-empty" id="report-evidence-empty" hidden><i class="bi bi-inboxes" aria-hidden="true"></i><strong>No alerts in this time range</strong><span>Event totals can still include normal observations and new devices.</span></div>
+</section>
+<div class="page-feedback" id="report-feedback" role="status" aria-live="polite"></div>
+{% endblock %}

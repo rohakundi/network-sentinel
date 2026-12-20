@@ -1,0 +1,88 @@
+{% from "partials/navigation.html" import navigation %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#07111e">
+    <title>{{ page_title }} | Network Sentinel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/dashboard.css') }}" rel="stylesheet">
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+<body data-page="{{ active_page }}">
+    <div class="dashboard-shell">
+        <aside class="desktop-sidebar">
+            <a class="brand-lockup" href="{{ url_for('dashboard.overview') }}">
+                <span class="brand-symbol"><i class="bi bi-shield-lock" aria-hidden="true"></i></span>
+                <span class="brand-name">NETWORK<span>SENTINEL</span></span>
+            </a>
+            {{ navigation(active_page) }}
+            <div class="sidebar-foot">
+                <span class="sidebar-foot-icon"><i class="bi bi-eye" aria-hidden="true"></i></span>
+                <span><strong>PASSIVE MODE</strong><small>Observation only</small></span>
+            </div>
+        </aside>
+
+        <div class="offcanvas offcanvas-start mobile-sidebar" tabindex="-1" id="mobileNavigation" aria-labelledby="mobileNavigationLabel">
+            <div class="offcanvas-header">
+                <a class="brand-lockup" href="{{ url_for('dashboard.overview') }}" id="mobileNavigationLabel">
+                    <span class="brand-symbol"><i class="bi bi-shield-lock" aria-hidden="true"></i></span>
+                    <span class="brand-name">NETWORK<span>SENTINEL</span></span>
+                </a>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close navigation"></button>
+            </div>
+            <div class="offcanvas-body">
+                {{ navigation(active_page) }}
+                <div class="sidebar-foot">
+                    <span class="sidebar-foot-icon"><i class="bi bi-eye" aria-hidden="true"></i></span>
+                    <span><strong>PASSIVE MODE</strong><small>Observation only</small></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-column">
+            <header class="topbar">
+                <button class="mobile-menu-button" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNavigation" aria-controls="mobileNavigation" aria-label="Open navigation">
+                    <i class="bi bi-list" aria-hidden="true"></i>
+                </button>
+                <div class="topbar-context"><span class="topbar-kicker">COMMAND CENTER</span><span class="topbar-divider">/</span><span>Local console</span></div>
+                <div class="topbar-state"><span class="topbar-state-dot" id="global-monitor-dot"></span><span id="global-monitor-status">MONITOR STOPPED</span></div>
+            </header>
+
+            <main class="page-content">
+                <div class="alert-live-notice" id="live-alert-notice" role="status" aria-live="assertive" hidden></div>
+                <div class="page-heading">
+                    <div>
+                        <div class="page-eyebrow">NETWORK SENTINEL · LOCAL OBSERVATORY</div>
+                        <h1>{{ page_title }}</h1>
+                        <p>{{ page_subtitle }}</p>
+                    </div>
+                    <div class="page-heading-meta"><span class="meta-pulse"></span>LOCAL DATABASE</div>
+                </div>
+                {% block content %}{% endblock %}
+            </main>
+            <footer class="page-footer"><span>NETWORK SENTINEL</span><span>Passive network observations · observed devices only</span></footer>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    {% if active_page == 'overview' %}
+    <script src="{{ url_for('static', filename='js/network_scene.js') }}" defer></script>
+    {% endif %}
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}" defer></script>
+</body>
+</html>

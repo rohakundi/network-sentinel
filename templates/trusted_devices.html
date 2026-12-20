@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="trusted-layout">
+    <article class="content-panel trust-form-panel">
+        <div class="panel-heading"><div><span class="panel-kicker">EXPECTED IDENTITY</span><h2>Trust a device mapping</h2></div><span class="panel-icon"><i class="bi bi-shield-plus" aria-hidden="true"></i></span></div>
+        <form id="trusted-device-form" class="trusted-form">
+            <label class="form-label" for="trusted-ip">IP address</label>
+            <input class="form-control" id="trusted-ip" name="ip_address" type="text" inputmode="decimal" placeholder="192.168.1.20" required>
+            <label class="form-label" for="trusted-mac">MAC address</label>
+            <input class="form-control mono-input" id="trusted-mac" name="mac_address" type="text" placeholder="AA:BB:CC:DD:EE:FF" required>
+            <div class="form-row-two">
+                <div><label class="form-label" for="trusted-interface">Interface</label><input class="form-control" id="trusted-interface" name="interface" type="text" placeholder="Optional"></div>
+                <div><label class="form-label" for="trusted-label">Device label</label><input class="form-control" id="trusted-label" name="label" type="text" maxlength="100" placeholder="Optional"></div>
+            </div>
+            <button class="btn btn-trust" type="submit"><i class="bi bi-shield-check" aria-hidden="true"></i> Add trusted mapping</button>
+        </form>
+        <div class="form-feedback" id="trust-feedback" role="status" aria-live="polite"></div>
+    </article>
+    <article class="content-panel trust-list-panel">
+        <div class="panel-heading panel-heading-row"><div><span class="panel-kicker">TRUST REGISTER</span><h2>Trusted mappings</h2></div><span class="count-chip" id="trusted-count">0 entries</span></div>
+        <div class="table-responsive"><table class="table dashboard-table"><thead><tr><th>DEVICE</th><th>INTERFACE</th><th>LABEL</th><th class="text-end">ACTION</th></tr></thead><tbody id="trusted-body"></tbody></table></div>
+        <div class="table-empty" id="trusted-empty" hidden><i class="bi bi-shield" aria-hidden="true"></i><strong>No trusted devices</strong><span>Add an expected IP and MAC mapping to establish a trusted identity.</span></div>
+    </article>
+</section>
+{% endblock %}

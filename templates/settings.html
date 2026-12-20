@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="settings-grid">
+    <article class="content-panel settings-card">
+        <div class="panel-heading">
+            <div><span class="panel-kicker">VISUALIZATION</span><h2>Network scene</h2></div>
+            <span class="panel-icon"><i class="bi bi-badge-3d" aria-hidden="true"></i></span>
+        </div>
+        <p>These preferences are saved in this browser only. They do not change monitoring or network data.</p>
+        <form id="visual-settings-form">
+            <label class="form-label" for="preferred-scene-mode">Preferred rendering</label>
+            <select class="form-select" id="preferred-scene-mode" name="scene_mode">
+                <option value="auto">Automatic — use 3D when available</option>
+                <option value="3d">Prefer 3D — fall back if unavailable</option>
+                <option value="2d">Always use 2D</option>
+            </select>
+            <div class="settings-toggle-row">
+                <div>
+                    <label class="form-label" for="reduce-scene-motion">Reduce scene motion</label>
+                    <small>Limit decorative movement and respect this preference in the interactive scene.</small>
+                </div>
+                <input class="form-check-input settings-checkbox" id="reduce-scene-motion" name="reduce_motion" type="checkbox">
+            </div>
+            <div class="settings-actions">
+                <button class="btn btn-primary-action" type="submit"><i class="bi bi-check2" aria-hidden="true"></i> Save preferences</button>
+                <button class="btn btn-filter" id="reset-visual-settings" type="button">Reset defaults</button>
+            </div>
+        </form>
+        <div class="form-feedback" id="settings-feedback" role="status" aria-live="polite"></div>
+    </article>
+    <article class="content-panel settings-card settings-info-card">
+        <div class="panel-heading">
+            <div><span class="panel-kicker">DATA & VISIBILITY</span><h2>Local-first by design</h2></div>
+            <span class="panel-icon"><i class="bi bi-shield-lock" aria-hidden="true"></i></span>
+        </div>
+        <ul class="settings-facts">
+            <li><i class="bi bi-database-check" aria-hidden="true"></i><span>Inventory, trust records, alerts, and monitoring status come from the existing local Flask APIs.</span></li>
+            <li><i class="bi bi-diagram-2" aria-hidden="true"></i><span>The scene displays observed devices only. The current data model does not establish peer-to-peer topology links.</span></li>
+            <li><i class="bi bi-person-lock" aria-hidden="true"></i><span>Demo records remain identified as synthetic and visually separate from live observations.</span></li>
+            <li><i class="bi bi-eye" aria-hidden="true"></i><span>3D rendering uses a public library CDN when available. A local 2D canvas view remains available if WebGL or the CDN cannot be used.</span></li>
+        </ul>
+    </article>
+</section>
+{% endblock %}

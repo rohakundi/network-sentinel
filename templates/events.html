@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="content-panel table-panel">
+    <div class="panel-heading panel-heading-row"><div><span class="panel-kicker">PASSIVE ARP OBSERVATIONS</span><h2>Event history</h2></div><span class="count-chip" id="event-count">0 events</span></div>
+    <div class="table-responsive"><table class="table dashboard-table"><thead><tr><th>EVENT</th><th>IP ADDRESS</th><th>MAC ADDRESS</th><th>PREVIOUS MAC</th><th>INTERFACE</th><th>OBSERVED</th></tr></thead><tbody id="events-body"></tbody></table></div>
+    <div class="table-empty" id="events-empty" hidden><i class="bi bi-clock-history" aria-hidden="true"></i><strong>No event history</strong><span>Recorded ARP observations will appear here.</span></div>
+</section>
+<div class="page-feedback" id="page-feedback" role="status" aria-live="polite"></div>
+{% endblock %}

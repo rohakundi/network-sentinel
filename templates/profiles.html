@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="profile-layout">
+    <article class="content-panel profile-form-panel">
+        <div class="panel-heading">
+            <div><span class="panel-kicker">NETWORK CONTEXT</span><h2>Create a network profile</h2></div>
+            <span class="panel-icon"><i class="bi bi-layers" aria-hidden="true"></i></span>
+        </div>
+        <p class="form-intro">Profiles keep observations grouped by network. No Wi-Fi passwords or credentials are collected.</p>
+        <form id="network-profile-form" class="trusted-form">
+            <label class="form-label" for="profile-name">Profile name</label>
+            <input class="form-control" id="profile-name" name="name" type="text" maxlength="100" placeholder="Office Wi-Fi" required>
+            <label class="form-label" for="profile-type">Network type</label>
+            <select class="form-select" id="profile-type" name="network_type">
+                <option value="wifi">Wi-Fi</option>
+                <option value="ethernet">Ethernet</option>
+                <option value="unknown">Other / unknown</option>
+            </select>
+            <label class="form-label" for="profile-interface">Interface identifier <span class="optional-label">Optional</span></label>
+            <input class="form-control" id="profile-interface" name="interface" type="text" maxlength="255" placeholder="Wi-Fi">
+            <label class="form-label" for="profile-scope">Gateway IP <span class="optional-label">Optional</span></label>
+            <input class="form-control mono-input" id="profile-scope" name="network_scope" type="text" inputmode="decimal" placeholder="192.168.1.1">
+            <small class="field-help">Used only as a local network-context hint. Leave blank if unknown.</small>
+            <button class="btn btn-primary-action" type="submit"><i class="bi bi-plus-lg" aria-hidden="true"></i> Create profile</button>
+        </form>
+        <div class="form-feedback" id="profile-feedback" role="status" aria-live="polite"></div>
+    </article>
+    <article class="content-panel profile-list-panel">
+        <div class="panel-heading panel-heading-row">
+            <div><span class="panel-kicker">AUTHORIZED NETWORKS</span><h2>Saved profiles</h2></div>
+            <span class="count-chip" id="profile-count">0 profiles</span>
+        </div>
+        <div class="table-responsive">
+            <table class="table dashboard-table profile-table">
+                <thead><tr><th>PROFILE</th><th>TYPE</th><th>INTERFACE</th><th>GATEWAY CONTEXT</th><th>STATUS</th></tr></thead>
+                <tbody id="profiles-body"></tbody>
+            </table>
+        </div>
+        <div class="table-empty" id="profiles-empty" hidden><i class="bi bi-layers" aria-hidden="true"></i><strong>No saved profiles</strong><span>Observations can be associated automatically by interface until a profile is selected.</span></div>
+        <p class="profile-note"><i class="bi bi-info-circle" aria-hidden="true"></i> A profile is a management label, not a guarantee of complete network visibility.</p>
+    </article>
+</section>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="content-panel table-panel">
+    <div class="panel-heading panel-heading-row"><div><span class="panel-kicker">REVIEWABLE NETWORK ANOMALIES</span><h2>Alert history</h2></div><span class="count-chip" id="alert-count">0 alerts</span></div>
+    <form class="history-filter" id="alerts-filter-form">
+        <label><span>Severity</span><select class="form-select" name="severity"><option value="">All</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
+        <label><span>Event type</span><select class="form-select" name="event_type"><option value="">All</option><option value="trusted_mismatch">Trusted mismatch</option><option value="mapping_change">Mapping change</option></select></label>
+        <label><span>From</span><input class="form-control" name="start" type="date"></label>
+        <label><span>To</span><input class="form-control" name="end" type="date"></label>
+        <button class="btn btn-filter" type="submit"><i class="bi bi-funnel" aria-hidden="true"></i> Apply</button>
+        <button class="btn btn-filter-reset" id="reset-alert-filters" type="button" title="Clear filters" aria-label="Clear alert filters"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></button>
+    </form>
+    <div class="table-responsive"><table class="table dashboard-table"><thead><tr><th>SEVERITY</th><th>EVENT TYPE</th><th>IP / INTERFACE</th><th>PREVIOUS / EXPECTED MAC</th><th>OBSERVED MAC</th><th>EXPLANATION</th><th>RECORDED</th></tr></thead><tbody id="alerts-body"></tbody></table></div>
+    <div class="table-empty" id="alerts-empty" hidden><i class="bi bi-shield-check" aria-hidden="true"></i><strong>No alerts match these filters</strong><span>Mapping anomalies are review signals, not confirmation of an attack.</span></div>
+</section>
+<div class="page-feedback" id="page-feedback" role="status" aria-live="polite"></div>
+{% endblock %}

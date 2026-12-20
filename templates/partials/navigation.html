@@ -1,0 +1,31 @@
+{% macro navigation(active_page) %}
+<nav class="primary-navigation" aria-label="Primary navigation">
+    <span class="nav-section-label">COMMAND</span>
+    <a class="nav-entry {{ 'is-active' if active_page == 'overview' else '' }}" href="{{ url_for('dashboard.overview') }}" {% if active_page == 'overview' %}aria-current="page"{% endif %}>
+        <i class="bi bi-grid-1x2" aria-hidden="true"></i><span>Overview</span>
+    </a>
+    <a class="nav-entry {{ 'is-active' if active_page == 'devices' else '' }}" href="{{ url_for('dashboard.devices') }}" {% if active_page == 'devices' %}aria-current="page"{% endif %}>
+        <i class="bi bi-diagram-3" aria-hidden="true"></i><span>Network devices</span>
+    </a>
+    <a class="nav-entry {{ 'is-active' if active_page == 'trusted' else '' }}" href="{{ url_for('dashboard.trusted_devices') }}" {% if active_page == 'trusted' %}aria-current="page"{% endif %}>
+        <i class="bi bi-shield-check" aria-hidden="true"></i><span>Trusted devices</span>
+    </a>
+    <span class="nav-section-label nav-section-spaced">REVIEW</span>
+    <a class="nav-entry {{ 'is-active' if active_page == 'alerts' else '' }}" href="{{ url_for('dashboard.alerts') }}" {% if active_page == 'alerts' %}aria-current="page"{% endif %}>
+        <i class="bi bi-exclamation-diamond" aria-hidden="true"></i><span>Suspicious alerts</span>
+    </a>
+    <a class="nav-entry {{ 'is-active' if active_page == 'events' else '' }}" href="{{ url_for('dashboard.events') }}" {% if active_page == 'events' %}aria-current="page"{% endif %}>
+        <i class="bi bi-clock-history" aria-hidden="true"></i><span>Event history</span>
+    </a>
+    <a class="nav-entry {{ 'is-active' if active_page == 'reports' else '' }}" href="{{ url_for('dashboard.reports') }}" {% if active_page == 'reports' %}aria-current="page"{% endif %}>
+        <i class="bi bi-file-earmark-bar-graph" aria-hidden="true"></i><span>Reports</span>
+    </a>
+    <span class="nav-section-label nav-section-spaced">SYSTEM</span>
+    <a class="nav-entry {{ 'is-active' if active_page == 'profiles' else '' }}" href="{{ url_for('dashboard.profiles') }}" {% if active_page == 'profiles' %}aria-current="page"{% endif %}>
+        <i class="bi bi-layers" aria-hidden="true"></i><span>Network profiles</span>
+    </a>
+    <a class="nav-entry {{ 'is-active' if active_page == 'settings' else '' }}" href="{{ url_for('dashboard.settings') }}" {% if active_page == 'settings' %}aria-current="page"{% endif %}>
+        <i class="bi bi-sliders" aria-hidden="true"></i><span>Settings</span>
+    </a>
+</nav>
+{% endmacro %}

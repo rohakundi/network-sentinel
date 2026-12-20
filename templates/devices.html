@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="content-panel table-panel">
+    <div class="panel-heading panel-heading-row">
+        <div>
+            <span class="panel-kicker">CURRENT INVENTORY</span>
+            <h2>Observed network devices</h2>
+        </div>
+        <div class="panel-heading-actions">
+            <button class="btn btn-filter" id="run-discovery" type="button"><i class="bi bi-radar" aria-hidden="true"></i> Run Discovery</button>
+            <span class="count-chip" id="device-count">0 devices</span>
+        </div>
+    </div>
+    <form class="history-filter" id="devices-filter-form">
+        <label><span>Search</span><input class="form-control" name="search" type="search" placeholder="IP, MAC, hostname, interface"></label>
+        <label><span>Classification</span>
+            <select class="form-select" name="type">
+                <option value="">All</option>
+                <option value="this_computer">This computer</option>
+                <option value="likely_gateway">Likely gateway</option>
+                <option value="virtual_interface">Virtual interface</option>
+                <option value="remote_observed">Remote observed</option>
+                <option value="unknown">Unknown</option>
+            </select>
+        </label>
+        <label><span>Source</span>
+            <select class="form-select" name="source">
+                <option value="">All</option>
+                <option value="windows_interface">Windows interface</option>
+                <option value="windows_arp_cache">Windows ARP cache</option>
+                <option value="passive_capture">Passive capture</option>
+            </select>
+        </label>
+        <button class="btn btn-filter" type="submit"><i class="bi bi-funnel" aria-hidden="true"></i> Apply</button>
+        <button class="btn btn-filter-reset" id="reset-device-filters" type="button" title="Clear filters" aria-label="Clear device filters"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></button>
+    </form>
+    <div class="form-feedback monitoring-feedback" id="discovery-feedback" role="status" aria-live="polite"></div>
+    <div class="table-responsive">
+        <table class="table dashboard-table">
+            <thead><tr><th>IP ADDRESS</th><th>MAC ADDRESS</th><th>INTERFACE / PROFILE</th><th>CLASSIFICATION</th><th>SOURCE</th><th>TRUST / DATA</th><th>LAST OBSERVED</th></tr></thead>
+            <tbody id="devices-body"></tbody>
+        </table>
+    </div>
+    <div class="table-empty" id="devices-empty" hidden><i class="bi bi-diagram-3" aria-hidden="true"></i><strong>No devices observed</strong><span>Device mappings appear after passive ARP observations or discovery runs are recorded.</span></div>
+</section>
+<div class="page-feedback" id="page-feedback" role="status" aria-live="polite"></div>
+{% endblock %}

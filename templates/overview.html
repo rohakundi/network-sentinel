@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="monitor-banner" aria-live="polite">
+    <div class="monitor-banner-main">
+        <span class="monitor-state-mark" id="monitor-state-mark"><i class="bi bi-hourglass-split" aria-hidden="true"></i></span>
+        <div><span class="monitor-label">OBSERVATION STATUS</span><strong id="monitor-status">Loading status</strong><small id="last-observed">Checking recent event history</small></div>
+    </div>
+    <div class="monitor-control-area">
+        <div class="monitor-controls">
+            <label class="visually-hidden" for="monitoring-interface">Capture interface</label>
+            <select class="form-select monitor-interface-select" id="monitoring-interface" aria-label="Capture interface"><option value="">Loading interfaces</option></select>
+            <button class="btn btn-monitor-start" id="start-monitoring" type="button"><i class="bi bi-play-fill" aria-hidden="true"></i><span>Start Monitoring</span></button>
+            <button class="btn btn-monitor-stop" id="stop-monitoring" type="button" disabled><i class="bi bi-stop-fill" aria-hidden="true"></i><span>Stop Monitoring</span></button>
+            <button class="btn btn-filter" id="run-discovery" type="button"><i class="bi bi-radar" aria-hidden="true"></i><span>Run Discovery</span></button>
+        </div>
+        <small class="monitor-safety-note">Passive capture · only monitor networks you are authorized to observe</small>
+    </div>
+</section>
+<div class="form-feedback monitoring-feedback" id="monitoring-feedback" role="status" aria-live="polite"></div>
+
+<section class="command-scene-shell" aria-label="Interactive network device scene">
+    <div class="content-panel scene-stage-panel">
+        <div class="scene-toolbar">
+            <div class="scene-toolbar-title">
+                <span class="panel-kicker">OBSERVED NODES</span>
+                <h2>Command center field</h2>
+            </div>
+            <div class="scene-toolbar-controls">
+                <div class="scene-status-pill" data-state="stopped">
+                    <span class="scene-status-dot"></span>
+                    <span id="scene-monitor-status">MONITOR STOPPED</span>
+                </div>
+                <label class="visually-hidden" for="scene-data-filter">Data filter</label>
+                <select class="form-select scene-select" id="scene-data-filter" aria-label="Filter scene devices">
+                    <option value="all">All records</option>
+                    <option value="live">Live only</option>
+                    <option value="demo">Demo only</option>
+                </select>
+                <label class="visually-hidden" for="scene-display-mode">Display mode</label>
+                <select class="form-select scene-select" id="scene-display-mode" aria-label="Scene rendering mode">
+                    <option value="auto">Auto (3D/2D)</option>
+                    <option value="3d">3D View</option>
+                    <option value="2d">2D View</option>
+                </select>
+                <button class="btn btn-filter-reset" id="scene-reset-view" type="button" title="Reset camera view" aria-label="Reset camera view">
+                    <i class="bi bi-crosshair" aria-hidden="true"></i>
+                </button>
+                <button class="btn btn-filter-reset" id="scene-refresh" type="button" title="Refresh scene data" aria-label="Refresh scene data">
+                    <i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="scene-viewport" id="network-scene-viewport">
+            <canvas id="network-map-fallback" aria-label="Two-dimensional canvas view of observed network devices"></canvas>
+            <div class="scene-load-status" id="scene-load-status" role="status" aria-live="polite">Initializing scene…</div>
+        </div>
+
+        <div class="scene-legend-bar">
+            <div class="scene-legend-items">
+                <span class="scene-legend-item"><i class="legend-swatch swatch-trusted"></i>Trusted</span>
+                <span class="scene-legend-item"><i class="legend-swatch swatch-untrusted"></i>Observed</span>
+                <span class="scene-legend-item"><i class="legend-swatch swatch-mismatch"></i>Mismatch / alert</span>
+                <span class="scene-legend-item"><i class="legend-swatch swatch-demo"></i>Demo Mode (synthetic)</span>
+            </div>
+            <div class="scene-counts-inline">
+                <span>Live <strong id="scene-live-count">0</strong></span>
+                <span>Demo <strong id="scene-demo-count">0</strong></span>
+                <span>Alerts <strong id="scene-alert-count">0</strong></span>
+            </div>
+        </div>
+        <p class="scene-honesty-note"><i class="bi bi-info-circle" aria-hidden="true"></i> Only observed devices are shown. Peer-to-peer network topology links are not established by the current data model.</p>
+    </div>
+
+    <aside class="scene-side-stack">
+        <article class="content-panel scene-inspector-panel">
+            <div class="panel-heading panel-heading-row">
+                <div>
+                    <span class="panel-kicker">NODE INSPECTOR</span>
+                    <h2 id="scene-inspector-title">Select an observed node</h2>
+                </div>
+                <span class="count-chip" id="scene-inspector-source">No selection</span>
+            </div>
+            <p class="scene-inspector-hint" id="scene-inspector-hint">Choose a node in the scene or device directory to inspect its recorded details.</p>
+            <dl class="scene-inspector-grid" id="scene-inspector-fields" hidden>
+                <div><dt>IP Address</dt><dd id="inspector-ip" class="mono-cell">—</dd></div>
+                <div><dt>MAC Address</dt><dd id="inspector-mac" class="mono-cell">—</dd></div>
+                <div><dt>Classification</dt><dd id="inspector-classification">—</dd></div>
+                <div><dt>Trust status</dt><dd id="inspector-trust">—</dd></div>
+                <div><dt>Network / Interface</dt><dd id="inspector-network">—</dd></div>
+                <div><dt>Last observed</dt><dd id="inspector-last-seen">—</dd></div>
+                <div><dt>Confidence · Visibility</dt><dd id="inspector-confidence">—</dd></div>
+            </dl>
+        </article>
+
+        <article class="content-panel scene-directory-panel">
+            <div class="panel-heading panel-heading-row">
+                <div>
+                    <span class="panel-kicker">DEVICE DIRECTORY</span>
+                    <h2>Recorded nodes</h2>
+                </div>
+                <span class="count-chip" id="scene-directory-count">0 records</span>
+            </div>
+            <div class="scene-device-list" id="scene-device-list">
+                <p class="scene-empty-note">Loading observed devices…</p>
+            </div>
+        </article>
+
+        <article class="content-panel scene-alerts-panel">
+            <div class="panel-heading">
+                <div>
+                    <span class="panel-kicker">LATEST ALERTS</span>
+                    <h2>Recent signals</h2>
+                </div>
+                <a class="panel-link" href="{{ url_for('dashboard.alerts') }}">View all <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+            </div>
+            <div class="scene-alert-list" id="scene-alert-list">
+                <p class="scene-empty-note">Checking recorded alerts…</p>
+            </div>
+        </article>
+    </aside>
+</section>
+
+<section class="demo-banner content-panel" aria-label="Demo Mode controls">
+    <div class="demo-banner-copy">
+        <span class="panel-kicker">SYNTHETIC DEMO MODE</span>
+        <p>Load clearly labeled example devices and a mismatch alert for evaluation. <strong>No packets are captured, sent, or changed.</strong></p>
+    </div>
+    <div class="demo-banner-actions">
+        <button class="btn btn-demo-load" id="load-demo-data" type="button"><i class="bi bi-flask" aria-hidden="true"></i> Load Demo Data</button>
+        <button class="btn btn-filter" id="clear-demo-data" type="button"><i class="bi bi-trash3" aria-hidden="true"></i> Clear Demo Data</button>
+    </div>
+    <div class="form-feedback demo-feedback" id="demo-feedback" role="status" aria-live="polite"></div>
+</section>
+
+<section class="metric-grid" aria-label="Network summary">
+    <article class="metric-panel metric-panel-primary"><div class="metric-topline"><span>OBSERVED MAPPINGS</span><i class="bi bi-diagram-3" aria-hidden="true"></i></div><strong id="metric-devices" class="metric-value">—</strong><span class="metric-caption">Current IP-to-MAC pairs</span></article>
+    <article class="metric-panel"><div class="metric-topline"><span>TRUSTED</span><i class="bi bi-shield-check" aria-hidden="true"></i></div><strong id="metric-trusted" class="metric-value">—</strong><span class="metric-caption">Expected device identities</span></article>
+    <article class="metric-panel"><div class="metric-topline"><span>MISMATCHES</span><i class="bi bi-exclamation-diamond" aria-hidden="true"></i></div><strong id="metric-mismatches" class="metric-value">—</strong><span class="metric-caption">Mappings that differ from trust</span></article>
+    <article class="metric-panel"><div class="metric-topline"><span>ALERT HISTORY</span><i class="bi bi-bell" aria-hidden="true"></i></div><strong id="metric-alerts" class="metric-value">—</strong><span class="metric-caption">Recorded trusted mismatches</span></article>
+</section>
+
+<section class="chart-grid" aria-label="Network charts">
+    <article class="content-panel chart-panel">
+        <div class="panel-heading"><div><span class="panel-kicker">TRUST POSTURE</span><h2>Device mapping status</h2></div><span class="panel-icon"><i class="bi bi-pie-chart" aria-hidden="true"></i></span></div>
+        <div class="trust-chart-wrap"><canvas id="trust-chart" aria-label="Doughnut chart of trusted, untrusted, and mismatched devices"></canvas><div class="chart-empty" id="trust-chart-empty" hidden><i class="bi bi-inboxes" aria-hidden="true"></i><span>No device mappings yet</span></div></div>
+        <div class="chart-legend" id="trust-legend"></div>
+    </article>
+    <article class="content-panel chart-panel">
+        <div class="panel-heading"><div><span class="panel-kicker">ACTIVITY</span><h2>ARP events · 7 days</h2></div><span class="panel-icon panel-icon-coral"><i class="bi bi-activity" aria-hidden="true"></i></span></div>
+        <div class="activity-chart-wrap"><canvas id="activity-chart" aria-label="Line chart of ARP events over the last seven days"></canvas><div class="chart-empty" id="activity-chart-empty" hidden><i class="bi bi-inboxes" aria-hidden="true"></i><span>No observations in this period</span></div></div>
+    </article>
+</section>
+
+<section class="content-panel activity-panel">
+    <div class="panel-heading"><div><span class="panel-kicker">LATEST SIGNALS</span><h2>Recent event history</h2></div><a class="panel-link" href="{{ url_for('dashboard.events') }}">View all <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div>
+    <div class="table-responsive"><table class="table dashboard-table"><thead><tr><th>EVENT</th><th>IP ADDRESS</th><th>MAC ADDRESS</th><th>INTERFACE</th><th>SOURCE</th><th>OBSERVED</th></tr></thead><tbody id="recent-events-body"></tbody></table></div>
+    <div class="table-empty" id="recent-events-empty" hidden><i class="bi bi-inboxes" aria-hidden="true"></i><span>No events recorded yet</span></div>
+</section>
+<div class="page-feedback" id="page-feedback" role="status" aria-live="polite"></div>
+{% endblock %}
